@@ -1,0 +1,39 @@
+{
+    "trackingSequence": "TRK987654321X",
+    "transactionID": 123456789,
+    "isCleared": true,
+    "customerProfile": {
+        "fullName": "swathi kanganti",
+        "phoneNumber": 9966029644,
+        "address": {
+            "street": "123 Logistics Blvd",
+            "city": "Austin",
+            "pinCode": 12345
+        }
+    },
+    "routeMetaData": [
+        "LAX",
+        "NRT",
+        "SIN"
+    ],
+    "itemizedInventory": [
+        {
+            "name": "headPhones",
+            "unitPrice": 150,
+            "quantity": 1,
+            "bins": [
+                "a-41",
+                "b52"
+            ]
+        },
+        {
+            "name": "mouse",
+            "unitPrice": 150,
+            "quantity": 1,
+            "bins": [
+                "c-50",
+                "h-60"
+            ]
+        }
+    ]
+}
