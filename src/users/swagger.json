@@ -1,0 +1,962 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "Loan Management API",
+        "version": "1.0.0",
+        "description": "Comprehensive API for managing home, car, and personal loans."
+    },
+    "servers": [
+        {
+            "url": "https://example.com",
+            "description": "Development Server"
+        },
+        {
+            "url": "https://example.com",
+            "description": "QA Server"
+        }
+    ],
+    "security": [
+        {
+            "BearerAuth": []
+        }
+    ],
+    "tags": [
+        {
+            "name": "home-loan",
+            "description": "Operations for Home Loans"
+        },
+        {
+            "name": "car-loan",
+            "description": "Operations for Car Loans"
+        },
+        {
+            "name": "personal-loan",
+            "description": "Operations for Personal Loans"
+        }
+    ],
+    "paths": {
+        "/loans/home": {
+            "get": {
+                "tags": [
+                    "home-loan"
+                ],
+                "summary": "Fetch multiple home loan users",
+                "description": "Retrieves a paginated list of home loan users.",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/PageQuery"
+                    },
+                    {
+                        "$ref": "#/components/parameters/LimitQuery"
+                    },
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by loan status",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "PENDING",
+                                "APPROVED",
+                                "REJECTED"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful retrieval of loan users",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PaginatedLoanUsers"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PaginatedLoanUsers"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401Unauthorized"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "home-loan"
+                ],
+                "summary": "Create a new home loan application",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LoanUserCreate"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LoanUserCreate"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Home loan user created successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LoanUser"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LoanUser"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401Unauthorized"
+                    }
+                }
+            }
+        },
+        "/loans/home/{userId}": {
+            "get": {
+                "tags": [
+                    "home-loan"
+                ],
+                "summary": "Fetch a single home loan user",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/UserIdPath"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful retrieval of the user",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LoanUser"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LoanUser"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401Unauthorized"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "home-loan"
+                ],
+                "summary": "Update an existing home loan user",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/UserIdPath"
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LoanUserUpdate"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LoanUserUpdate"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Home loan user updated successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LoanUser"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LoanUser"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401Unauthorized"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "home-loan"
+                ],
+                "summary": "Delete a home loan user application",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/UserIdPath"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Home loan user deleted successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/StandardResponse"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/StandardResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401Unauthorized"
+                    }
+                }
+            }
+        },
+        "/loans/car": {
+            "get": {
+                "tags": [
+                    "car-loan"
+                ],
+                "summary": "Fetch multiple car loan users",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/PageQuery"
+                    },
+                    {
+                        "$ref": "#/components/parameters/LimitQuery"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful retrieval",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PaginatedLoanUsers"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PaginatedLoanUsers"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401Unauthorized"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "car-loan"
+                ],
+                "summary": "Create a new car loan application",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LoanUserCreate"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LoanUserCreate"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Created successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LoanUser"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LoanUser"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401Unauthorized"
+                    }
+                }
+            }
+        },
+        "/loans/car/{userId}": {
+            "get": {
+                "tags": [
+                    "car-loan"
+                ],
+                "summary": "Fetch a single car loan user",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/UserIdPath"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful retrieval",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LoanUser"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LoanUser"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401Unauthorized"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "car-loan"
+                ],
+                "summary": "Update an existing car loan user",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/UserIdPath"
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LoanUserUpdate"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LoanUserUpdate"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Updated successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LoanUser"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LoanUser"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401Unauthorized"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "car-loan"
+                ],
+                "summary": "Delete a car loan application",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/UserIdPath"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Deleted successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/StandardResponse"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/StandardResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401Unauthorized"
+                    }
+                }
+            }
+        },
+        "/loans/personal": {
+            "get": {
+                "tags": [
+                    "personal-loan"
+                ],
+                "summary": "Fetch multiple personal loan users",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/PageQuery"
+                    },
+                    {
+                        "$ref": "#/components/parameters/LimitQuery"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful retrieval",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PaginatedLoanUsers"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PaginatedLoanUsers"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401Unauthorized"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "personal-loan"
+                ],
+                "summary": "Create a new personal loan application",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LoanUserCreate"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LoanUserCreate"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Created successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LoanUser"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LoanUser"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401Unauthorized"
+                    }
+                }
+            }
+        },
+        "/loans/personal/{userId}": {
+            "get": {
+                "tags": [
+                    "personal-loan"
+                ],
+                "summary": "Fetch a single personal loan user",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/UserIdPath"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful retrieval",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LoanUser"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LoanUser"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401Unauthorized"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "personal-loan"
+                ],
+                "summary": "Update an existing personal loan user",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/UserIdPath"
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LoanUserUpdate"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LoanUserUpdate"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Updated successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LoanUser"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LoanUser"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401Unauthorized"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "personal-loan"
+                ],
+                "summary": "Delete a personal loan application",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/UserIdPath"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Deleted successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/StandardResponse"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/StandardResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401Unauthorized"
+                    }
+                }
+            }
+        },
+        "/loans/legacy-fetch": {
+            "get": {
+                "tags": [
+                    "personal-loan"
+                ],
+                "summary": "Deprecated legacy route for fetching users",
+                "deprecated": true,
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/PageQuery"
+                    },
+                    {
+                        "$ref": "#/components/parameters/LimitQuery"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful legacy retrieval",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PaginatedLoanUsers"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PaginatedLoanUsers"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401Unauthorized"
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "securitySchemes": {
+            "BearerAuth": {
+                "type": "http",
+                "scheme": "bearer",
+                "bearerFormat": "JWT",
+                "description": "Enter your JWT token to authenticate."
+            }
+        },
+        "parameters": {
+            "UserIdPath": {
+                "name": "userId",
+                "in": "path",
+                "required": true,
+                "description": "Unique identifier of the loan user",
+                "schema": {
+                    "type": "string",
+                    "format": "uuid"
+                }
+            },
+            "PageQuery": {
+                "name": "page",
+                "in": "query",
+                "required": false,
+                "description": "Page number for pagination",
+                "schema": {
+                    "type": "integer",
+                    "default": 1,
+                    "minimum": 1
+                }
+            },
+            "LimitQuery": {
+                "name": "limit",
+                "in": "query",
+                "required": false,
+                "description": "Number of records per page",
+                "schema": {
+                    "type": "integer",
+                    "default": 10,
+                    "minimum": 1,
+                    "maximum": 100
+                }
+            }
+        },
+        "responses": {
+            "400BadRequest": {
+                "description": "Bad Request - Invalid parameters or request body payload.",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/ErrorResponse"
+                        },
+                        "example": {
+                            "status": 400,
+                            "error": "Bad Request",
+                            "message": "The request body payload failed validation constraints."
+                        }
+                    },
+                    "application/xml": {
+                        "schema": {
+                            "$ref": "#/components/schemas/ErrorResponse"
+                        }
+                    }
+                }
+            },
+            "401Unauthorized": {
+                "description": "Unauthorized - Missing or invalid security token.",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/ErrorResponse"
+                        },
+                        "example": {
+                            "status": 401,
+                            "error": "Unauthorized",
+                            "message": "Authentication failed. Provide a valid Bearer token."
+                        }
+                    },
+                    "application/xml": {
+                        "schema": {
+                            "$ref": "#/components/schemas/ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "schemas": {
+            "LoanUser": {
+                "type": "object",
+                "required": [
+                    "id",
+                    "fullName",
+                    "email",
+                    "loanAmount",
+                    "status"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "fullName": {
+                        "type": "string",
+                        "example": "Jane Doe"
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "example": "jane.doe@example.com"
+                    },
+                    "loanAmount": {
+                        "type": "number",
+                        "format": "double",
+                        "example": 250000.00
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "PENDING",
+                            "APPROVED",
+                            "REJECTED"
+                        ],
+                        "example": "APPROVED"
+                    }
+                },
+                "xml": {
+                    "name": "LoanUser"
+                }
+            },
+            "LoanUserCreate": {
+                "type": "object",
+                "required": [
+                    "fullName",
+                    "email",
+                    "loanAmount"
+                ],
+                "properties": {
+                    "fullName": {
+                        "type": "string",
+                        "example": "John Smith"
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "example": "john.smith@example.com"
+                    },
+                    "loanAmount": {
+                        "type": "number",
+                        "format": "double",
+                        "example": 45000.00
+                    }
+                },
+                "xml": {
+                    "name": "LoanUserCreate"
+                }
+            },
+            "LoanUserUpdate": {
+                "type": "object",
+                "properties": {
+                    "fullName": {
+                        "type": "string",
+                        "example": "John Smith Jr."
+                    },
+                    "loanAmount": {
+                        "type": "number",
+                        "format": "double",
+                        "example": 50000.00
+                    }
+                },
+                "xml": {
+                    "name": "LoanUserUpdate"
+                }
+            },
+            "PaginatedLoanUsers": {
+                "type": "object",
+                "required": [
+                    "data",
+                    "pagination"
+                ],
+                "properties": {
+                    "data": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/LoanUser"
+                        }
+                    },
+                    "pagination": {
+                        "type": "object",
+                        "required": [
+                            "currentPage",
+                            "pageSize",
+                            "totalCount",
+                            "totalPages"
+                        ],
+                        "properties": {
+                            "currentPage": {
+                                "type": "integer",
+                                "example": 1
+                            },
+                            "pageSize": {
+                                "type": "integer",
+                                "example": 10
+                            },
+                            "totalCount": {
+                                "type": "integer",
+                                "example": 42
+                            },
+                            "totalPages": {
+                                "type": "integer",
+                                "example": 5
+                            }
+                        }
+                    }
+                },
+                "xml": {
+                    "name": "PaginatedLoanResponse"
+                }
+            },
+            "StandardResponse": {
+                "type": "object",
+                "required": [
+                    "success",
+                    "message"
+                ],
+                "properties": {
+                    "success": {
+                        "type": "boolean",
+                        "example": true
+                    },
+                    "message": {
+                        "type": "string",
+                        "example": "Operation executed successfully."
+                    }
+                },
+                "xml": {
+                    "name": "Response"
+                }
+            },
+            "ErrorResponse": {
+                "type": "object",
+                "required": [
+                    "status",
+                    "error",
+                    "message"
+                ],
+                "properties": {
+                    "status": {
+                        "type": "integer"
+                    },
+                    "error": {
+                        "type": "string"
+                    },
+                    "message": {
+                        "type": "string"
+                    }
+                },
+                "xml": {
+                    "name": "Error"
+                }
+            }
+        }
+    }
+}

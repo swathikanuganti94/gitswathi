@@ -1,0 +1,3 @@
+dir
+tree .
+cd
