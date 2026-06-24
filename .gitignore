@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+.env
+node_modules/
+=======
 # --- Node.js ---
 node_modules/
 npm-debug.log*
@@ -32,3 +36,4 @@ out/
 .Trashes
 ehthumbs.db
 Thumbs.db
+>>>>>>> a455f4573c76ca4924693b5306d9caf5ad388ab7

@@ -1,3 +1,6 @@
+<<<<<<< HEAD
+# Axios REST API Project
+=======
 # gitswathi
 
 swathi practice_New_cupdates_Swathi
@@ -39,4 +42,5 @@ git push origin <branch name>
 
 
 ```
+>>>>>>> a455f4573c76ca4924693b5306d9caf5ad388ab7
 
